@@ -13,7 +13,7 @@ Everything personal is at the top of [`js/config.js`](js/config.js):
 | `birthTime` | Local time of birth (`'12:01'`). The story pauses at that minute.         |
 | `from`      | Who it is from: name, birthday and time of birth. Their sky opens the story and the days between the two birthdays are counted. `null` leaves it out. |
 | `voice`     | Recorded narration: `{ lang: 'tr', ext: 'm4a' }` once the recordings are in `voice/tr/`. The script is in [`voice/SCRIPT.md`](voice/SCRIPT.md). |
-| `lang`      | `'auto'` (Turkish on a Turkish phone, otherwise English), `'en'` or `'tr'` |
+| `lang`      | Language of the captions and on-screen text: `'tr'`, `'en'` or `'auto'` (the voice's language; without a voice, the phone's) |
 
 All the on-screen text, in both languages, is in the same file.
 
@@ -51,7 +51,7 @@ python3 -m http.server 8000
 ## Publishing changes
 
 Browsers keep the site's files for a few minutes, so the scripts, stylesheet
-and voice clips are loaded with a version tag (`?v=20`). After changing any of
+and voice clips are loaded with a version tag (`?v=21`). After changing any of
 them, raise that number everywhere it appears (search the project for `?v=`)
 so phones pick up the new files on the next reload.
 

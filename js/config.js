@@ -18,12 +18,14 @@ export const CONFIG = {
   },
 
   // Recorded narration. null = captions only. Once the recordings are in
-  // voice/<lang>/01.m4a … 16.m4a, set e.g. { lang: 'tr', ext: 'm4a' }; the
-  // site is then shown in that language so that voice and captions match.
+  // voice/<lang>/01.m4a … 16.m4a, set e.g. { lang: 'tr', ext: 'm4a' }. With
+  // lang: 'auto' below, the site is then shown in the voice's language.
   voice: { lang: 'en', ext: 'm4a' },
 
-  // 'auto' follows the phone's language (Turkish phone → Turkish), or force 'en' / 'tr'.
-  lang: 'auto',
+  // Language of the captions and all on-screen text: 'tr' or 'en'. 'auto'
+  // follows the voice's language, or without a voice the phone's language.
+  // Turkish captions over the English voice:
+  lang: 'tr',
 
   // Date and place of birth.
   date: { year: 2002, month: 11, day: 19 },
@@ -45,7 +47,7 @@ if (/^(en|tr)\.\w+$/.test(q.get('voice') || '')) {
   const [lang, ext] = q.get('voice').split('.');
   CONFIG.voice = { lang, ext };
 }
-if (CONFIG.voice) CONFIG.lang = CONFIG.voice.lang;
+if (CONFIG.voice && CONFIG.lang === 'auto') CONFIG.lang = CONFIG.voice.lang;
 
 // Where the last word starts in each recording in voice/en/, in seconds into
 // the clip; the echo picks up from there (null: no echo, as on the closing

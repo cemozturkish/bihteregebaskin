@@ -157,7 +157,7 @@ export async function loadVoice(lang, ext, lines, lastWord = []) {
   lines.forEach((key, i) => { if (lastWord[i] !== undefined) starts[key] = lastWord[i]; });
   await Promise.all(lines.map(async (key, i) => {
     try {
-      const r = await fetch(`voice/${lang}/${String(i + 1).padStart(2, '0')}.${ext}?v=20`);
+      const r = await fetch(`voice/${lang}/${String(i + 1).padStart(2, '0')}.${ext}?v=21`);
       if (r.ok) raw[key] = await r.arrayBuffer();
     } catch (e) { /* no recording for this line */ }
   }));
